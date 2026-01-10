@@ -1,0 +1,8 @@
+FROM node:22
+Workdir /app
+COPY package*.json ./
+RUN npm install
+COPY . . 
+Expose 5000
+CMD ["npm" , "start"]
+
