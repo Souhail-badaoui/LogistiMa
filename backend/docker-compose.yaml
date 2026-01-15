@@ -23,6 +23,13 @@ services:
       - /app/node_modules
     restart: always
 
+  worker:
+    build: .
+    command: npm run worker
+    depends_on:
+      - redis
+      - postgres
+    
   postgres:
     image: postgres:15
     container_name: logistima_postgres

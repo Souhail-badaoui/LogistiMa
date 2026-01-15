@@ -1,4 +1,3 @@
-import { DataTypes } from 'sequelize';
 import { sequelize } from '../config/Database.js';
 import Zone  from './Zone.js';
 import Courier  from './Courier.js';
@@ -10,7 +9,7 @@ Courier.belongsTo(Zone);
 Zone.hasMany(Delivery);
 Delivery.belongsTo(Zone);
 
-
 Courier.hasMany(Delivery);
 Delivery.belongsTo(Courier);
+
 export { sequelize, Zone, Courier, Delivery };
